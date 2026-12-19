@@ -56,6 +56,8 @@ const DAYS_OF_WEEK = [
 
 const CAPITAL_OPTIONS = [
   { value: '100000', label: '1,00,000 (1 Lakh)' },
+  { value: '150000', label: '1,50,000 (1.5 Lakhs)' },
+  { value: '200000', label: '2,00,000 (2 Lakhs)' },
   { value: '500000', label: '5,00,000 (5 Lakhs)' },
   { value: '1000000', label: '10,00,000 (10 Lakhs)' },
   { value: '2500000', label: '25,00,000 (25 Lakhs)' },
