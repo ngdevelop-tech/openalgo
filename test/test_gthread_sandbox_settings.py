@@ -114,6 +114,27 @@ def test_a_capital_change_goes_through_the_funds_compare_and_set(monkeypatch):
     assert funds["available"] == Decimal("5000000.00") - margin
 
 
+@pytest.mark.parametrize("amount", ["150000", "200000"])
+def test_the_small_capital_steps_are_accepted_and_applied(amount):
+    with only_funds_of(USER):
+        payload, status = _call(
+            "update_config", {"config_key": "starting_capital", "config_value": amount}
+        )
+        funds = funds_of(USER)
+
+    assert status == 200 and payload["status"] == "success", payload
+    assert funds["total_capital"] == Decimal(amount)
+    assert funds["available"] == Decimal(amount)
+
+
+def test_a_capital_outside_the_list_is_refused():
+    payload, status = _call(
+        "update_config", {"config_key": "starting_capital", "config_value": "175000"}
+    )
+    assert status == 400
+    assert "₹1.5L, ₹2L" in payload["message"]
+
+
 def _record_engines(monkeypatch, *, engine_running, scheduler_running, analyze_mode=True):
     from database import settings_db
     from sandbox import execution_thread, squareoff_thread
